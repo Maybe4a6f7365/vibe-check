@@ -1,0 +1,22 @@
+# Speicherort in deinem Projekt: .github/workflows/tests.yml
+# Achtung: Ohne Testdateien meldet node --test auch grün.
+# Grün zählt nur, wenn in der Ausgabe mehr als 0 Tests stehen.
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# So darf die Prüfung dein Projekt sicher nur lesen.
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: node --test

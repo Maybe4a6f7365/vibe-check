@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-1TvXw/S/XjGj7Lbm9tjK8ox6UNSF/5CX4H5Zk0FM3qE='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Vibe Check: erst prüfen, dann besser bauen</title>
+<meta name="description" content="Vibe Check fürs Handy: die kurze Runde und die vier Fragen für deine eigene App, Sätze an die KI und Vorlagen zum Kopieren.">
+<style>
+:root {
+  --bg: #ECE1FD;
+  --surface: #FBF8FF;
+  --ink: #2B1F5C;
+  --soft: #574B85;
+  --violet: #7B4FA0;
+  --pink: #F08DB8;
+  --pink-deep: #B8437A;
+  --pale: #F4EEFF;
+  --line: rgba(43, 31, 92, .16);
+  --grid: rgba(43, 31, 92, .07);
+  --mono: Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  --sans: Calibri, Carlito, system-ui, sans-serif;
+  --r: 20px;
+  --shadow: 0 1px 0 var(--line), 0 10px 28px -18px rgba(43, 31, 92, .45);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+body {
+  margin: 0; color: var(--ink); font: 18px/1.55 var(--sans);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 100%,
+    var(--bg);
+  overflow-wrap: break-word;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 28px 16px 72px; }
+h1, h2, h3, h4, code, pre, .mono, .kicker, .num, .toc, .btn, .tag, .lab, .count, .edition, summary, legend, .copy, .fname { font-family: var(--mono); }
+:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 3px; border-radius: 8px; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 1.2em; }
+li + li { margin-top: 8px; }
+li::marker { color: var(--pink-deep); font-weight: 700; }
+code { font-size: .86em; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: .05em .35em; color: var(--ink); overflow-wrap: anywhere; white-space: nowrap; }
+@media (max-width: 359px) { code { white-space: normal; } }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 20; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* Kopf */
+.hero { padding: 12px 0 8px; }
+.kicker { display: inline-block; background: var(--surface); border-radius: 999px; padding: .5em 1.1em; font-weight: 700; font-size: .84rem; letter-spacing: .04em; box-shadow: var(--shadow); margin: 0; }
+.kicker .num { color: var(--pink-deep); margin-right: .35em; }
+.kicker .sep { color: var(--soft); margin: 0 .35em; }
+h1 { font-size: clamp(2.7rem, 14vw, 4.8rem); line-height: 1; margin: 28px 0 22px; color: var(--violet); letter-spacing: .02em; text-transform: uppercase; }
+h1 span { display: inline-block; background: var(--pink); color: var(--ink); padding: .06em .2em .02em; border-radius: 14px; transform: rotate(-2deg); margin-left: -.06em; }
+.lead { font-size: 1.4rem; line-height: 1.35; font-weight: 700; margin: 0 0 24px; }
+.cta { display: grid; gap: 12px; margin: 0 0 20px; }
+.btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font-weight: 700; font-size: .98rem; line-height: 1.25; text-decoration: none; box-shadow: var(--shadow); cursor: pointer; }
+.btn::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 3px solid; border-bottom: 3px solid; transform: rotate(45deg); margin: -4px 4px 0 0; }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn:hover { box-shadow: 0 0 0 3px var(--pink), var(--shadow); }
+.edition { font-size: .8rem; font-weight: 700; color: var(--soft); letter-spacing: .04em; margin: 0; }
+
+/* Pill-Leiste */
+.toc { position: sticky; top: 8px; z-index: 10; display: flex; gap: 2px; overflow-x: auto; margin: 24px -8px 0; padding: 6px; background: rgba(251, 248, 255, .96); border-radius: 999px; box-shadow: var(--shadow); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 .9em; border-radius: 999px; text-decoration: none; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.toc a span { color: var(--pink-deep); margin-right: .4em; }
+.toc a:hover { background: var(--bg); }
+.toc a:focus-visible { outline-offset: -3px; border-radius: 999px; }
+
+/* Abschnitte */
+section, .hausordnung { scroll-margin-top: 80px; }
+h2 { display: flex; align-items: baseline; gap: 12px; font-size: 1.4rem; line-height: 1.2; margin: 72px 0 18px; color: var(--ink); }
+h2 .num { flex: none; color: var(--pink-deep); font-size: .95rem; background: var(--surface); border-radius: 10px; padding: .3em .55em; box-shadow: 0 1px 0 var(--line); position: relative; top: -.12em; }
+h3 { font-size: 1.08rem; line-height: 1.3; margin: 0 0 10px; }
+.intro { font-size: 1.06rem; margin-bottom: 20px; }
+.card { background: var(--surface); border-radius: var(--r); padding: 22px 20px; box-shadow: var(--shadow); margin: 0 0 16px; }
+.card > :last-child { margin-bottom: 0; }
+.note { color: var(--soft); font-size: .95rem; }
+.lab { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-deep); margin: 0 0 4px; }
+.merksatz { background: var(--pink); color: var(--ink); border-radius: 14px; padding: 14px 16px; font-weight: 700; font-size: 1.08rem; line-height: 1.35; margin: 0 0 18px; }
+.merksatz .lab { color: var(--ink); }
+
+/* Hausordnung */
+.hausordnung { background: var(--ink); color: var(--pale); border-radius: var(--r); padding: 26px 22px; margin: 28px 0 0; box-shadow: var(--shadow); }
+.hausordnung h2 { display: block; margin: 0 0 12px; font-size: .88rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pink); }
+.hausordnung h2 .num { background: none; box-shadow: none; padding: 0; margin-right: .6em; color: var(--pink); font-size: inherit; top: 0; }
+.hausordnung p { font-size: 1.22rem; line-height: 1.4; margin: 0; }
+.hausordnung p + p { margin-top: 10px; }
+.hausordnung strong { color: #fff; }
+
+/* Zwei Wege */
+.ways { display: grid; gap: 12px; margin: 0 0 16px; }
+.way { position: relative; display: block; background: var(--surface); border: 2px solid var(--ink); border-radius: var(--r); padding: 18px 56px 18px 20px; text-decoration: none; box-shadow: var(--shadow); min-height: 88px; }
+.way strong { display: block; font-family: var(--mono); font-size: 1.02rem; line-height: 1.3; margin-bottom: 4px; }
+.way span { display: block; font-size: .95rem; line-height: 1.35; }
+.way::after { content: ""; position: absolute; right: 22px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border: 2px solid var(--ink); border-radius: 50%; }
+.way[aria-current] { background: var(--ink); color: #fff; }
+.way[aria-current]::after { width: 9px; height: 17px; margin-top: -12px; right: 28px; border: solid #fff; border-width: 0 4px 4px 0; border-radius: 0; transform: rotate(45deg); }
+.way:hover { box-shadow: 0 0 0 3px var(--pink), var(--shadow); }
+.legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.legend li { margin: 0; display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: baseline; font-size: .97rem; }
+.legend i { position: relative; top: 2px; }
+
+/* Zählzeile */
+.count { position: sticky; top: 72px; z-index: 5; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; background: var(--ink); color: #fff; border-radius: 14px; padding: 9px 16px 10px; margin: 0 0 16px; font-size: .86rem; font-weight: 700; line-height: 1.4; box-shadow: var(--shadow); }
+.count b { color: var(--pink); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+.round-title { font-size: 1.2rem; margin: 40px 0 10px; }
+
+/* Prüfkarte */
+.pk { background: var(--surface); border-radius: var(--r); padding: 20px 18px 18px; box-shadow: var(--shadow); margin: 0 0 16px; }
+.pk[data-state="f"] { box-shadow: 0 0 0 4px var(--pink), var(--shadow); }
+.pk-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 12px; }
+.punkt { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; color: var(--ink); background: var(--bg); border-radius: 10px; padding: .2em .6em; }
+.tag { font-size: .74rem; font-weight: 700; letter-spacing: .04em; border: 1.5px solid var(--ink); border-radius: 999px; padding: .3em .85em; white-space: nowrap; color: var(--ink); background: #fff; }
+.tag.need { background: var(--ink); color: #fff; }
+.pk .satz, .frage .satz { font-family: var(--sans); font-size: 1.22rem; line-height: 1.3; font-weight: 700; margin: 0 0 16px; }
+.pk .step, .frage .step { margin: 0 0 14px; }
+.pk .step p, .frage .step p { margin: 0 0 8px; }
+.pk .step > :last-child, .frage .step > :last-child { margin-bottom: 0; }
+pre { margin: 0; }
+pre.cmd { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: .88rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; }
+details { border-top: 1px solid var(--line); margin: 16px 0 0; }
+summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; font-size: .9rem; font-weight: 700; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; flex: none; width: 9px; height: 9px; border-right: 3px solid var(--pink-deep); border-bottom: 3px solid var(--pink-deep); transform: rotate(-45deg); margin: 0 4px 0 2px; }
+details[open] > summary::before { transform: rotate(45deg); margin-top: -4px; }
+details > :not(summary) { margin-left: 0; }
+details > :last-child { margin-bottom: 4px; }
+.sign { margin: 0 0 4px; }
+.sign label { display: block; font-weight: 700; margin-bottom: 6px; }
+.sign input { width: 100%; min-height: 48px; font: inherit; color: var(--ink); background: #fff; border: 0; border-bottom: 2px solid var(--ink); border-radius: 8px 8px 0 0; padding: 8px 12px; }
+.heft { font-size: .92rem; font-weight: 700; margin: 16px 0 0; }
+
+/* Vier Antworten */
+.ans { border: 0; margin: 18px 0 0; padding: 0; min-width: 0; }
+.ans legend { padding: 0; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-deep); margin-bottom: 8px; }
+.ans-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ans label { position: relative; display: flex; }
+.ans input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ans label span { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 2px solid var(--soft); border-radius: 14px; background: #fff; font-weight: 700; font-size: .95rem; line-height: 1.2; }
+@media (max-width: 359px) { .ans label span { padding: 8px; gap: 8px; } }
+.ans input:hover + span { border-color: var(--ink); }
+.ans input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 0 0 2px var(--ink); }
+.ans input[value="f"]:checked + span { background: var(--pink); color: var(--ink); }
+.ans input:focus-visible + span { outline: 3px solid var(--pink-deep); outline-offset: 3px; }
+/* Formen: Kreis, Raute, Haken, Strich. Die Zustände unterscheiden sich nicht nur durch Farbe. */
+i.s { flex: none; display: inline-block; width: 16px; height: 16px; }
+i.s-n { border: 2.5px solid; border-radius: 50%; }
+i.s-f { width: 13px; height: 13px; margin: 0 2px 0 1px; background: currentColor; transform: rotate(45deg); }
+i.s-r { width: 9px; height: 16px; margin: -4px 4px 0 3px; border: solid; border-width: 0 3.5px 3.5px 0; transform: rotate(45deg); }
+i.s-x { height: 4px; background: currentColor; border-radius: 2px; }
+
+/* Vier Fragen */
+.frage { background: var(--surface); border-radius: var(--r); padding: 22px 18px 18px; box-shadow: var(--shadow); margin: 0 0 20px; }
+.frage[data-state="f"] { box-shadow: 0 0 0 4px var(--pink), var(--shadow); }
+.frage .fnum { font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-deep); margin: 0 0 6px; }
+.frage h3 { font-size: 1.55rem; line-height: 1.15; color: var(--violet); margin: 0 0 12px; }
+.frage .bild { margin: 0 0 16px; }
+.frage .test { border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* Kreislauf */
+.loop { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.loop li { position: relative; counter-increment: s; margin: 0; padding: 0 0 22px 56px; }
+.loop li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 40px; height: 40px; display: grid; place-items: center; background: var(--violet); color: #fff; border-radius: 50%; font-family: var(--mono); font-weight: 700; }
+.loop li::after { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--violet); }
+.loop strong { display: block; font-family: var(--mono); font-size: 1.02rem; line-height: 1.3; padding-top: 7px; margin-bottom: 4px; }
+.loop .back { counter-increment: none; padding-bottom: 0; min-height: 40px; font-weight: 700; display: flex; align-items: center; }
+.loop .back::before { content: ""; background: var(--pink); }
+.loop .back::after { display: none; }
+.loop .back svg { position: absolute; left: 9px; top: 9px; color: var(--ink); }
+.three { list-style: none; counter-reset: t; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.three li { counter-increment: t; margin: 0; background: var(--ink); color: #fff; border-radius: 16px; padding: 16px 18px; font-family: var(--mono); font-weight: 700; font-size: 1rem; line-height: 1.3; display: flex; gap: 14px; align-items: baseline; }
+.three li::before { content: counter(t) "."; color: var(--pink); }
+.cols { display: grid; gap: 12px; margin: 0 0 12px; }
+.col { background: var(--surface); border-radius: var(--r); padding: 20px 18px; box-shadow: var(--shadow); }
+.col h4 { font-size: 1.15rem; margin: 0 0 4px; }
+.col .sub { font-size: .95rem; color: var(--soft); margin: 0 0 12px; }
+.col ul { margin: 0; }
+.col.riegel { border: 3px solid var(--ink); }
+.col.bitte { border: 3px dashed var(--soft); }
+h3.sub { font-size: 1.12rem; margin: 36px 0 12px; }
+
+/* Kopierkarten */
+.kk { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); margin: 0 0 16px; overflow: hidden; }
+.kk-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; border-bottom: 1px solid var(--line); min-height: 68px; }
+.kk-head h3 { margin: 0; font-size: 1rem; }
+.kk-head h3 small { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-deep); margin-bottom: 2px; }
+.copy { flex: none; min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px; background: var(--pink); color: var(--ink); font-size: .86rem; font-weight: 700; cursor: pointer; }
+.copy:hover { box-shadow: 0 0 0 3px var(--ink); }
+.kk-body { padding: 16px 18px 18px; }
+.kk-body > :last-child { margin-bottom: 0; }
+.kk pre { font-size: .86rem; line-height: 1.55; border-radius: 12px; padding: 14px; margin: 0 0 12px; }
+.kk pre.prompt { font-family: var(--sans); font-size: 1.02rem; line-height: 1.5; white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--pink); }
+.kk pre.file { background: var(--ink); color: var(--pale); overflow-x: auto; white-space: pre; }
+.kk pre.file.wrapfile { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* tests.yml bricht nicht um (Einrückung zählt). Der pinke Rand zeigt: Hier geht es seitlich weiter. */
+.kk pre.file:not(.wrapfile) { background:
+    linear-gradient(90deg, var(--ink) 40%, rgba(43, 31, 92, 0)) left / 28px 100% no-repeat local,
+    linear-gradient(270deg, var(--ink) 40%, rgba(43, 31, 92, 0)) right / 28px 100% no-repeat local,
+    linear-gradient(270deg, rgba(240, 141, 184, .7), rgba(240, 141, 184, 0)) right / 16px 100% no-repeat scroll,
+    var(--ink); }
+.status { font-weight: 700; font-size: .92rem; margin: 0 0 10px; }
+.status:empty { display: none; }
+.js .nojs { display: none; }
+html:not(.js) .jsonly { display: none !important; }
+.print-only { display: none; }
+.pre-note { font-weight: 700; }
+
+/* Haken */
+.hooks { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.hooks li { margin: 0; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); }
+.hooks label { display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: start; padding: 16px 18px; min-height: 64px; cursor: pointer; }
+.hooks input { width: 30px; height: 30px; margin: 2px 0 0; accent-color: var(--ink); cursor: pointer; }
+.hooks b { display: block; font-size: 1.12rem; line-height: 1.3; }
+.hooks b .punkt { font-size: .9rem; margin-right: .5em; }
+.hooks span.more { display: block; font-size: .95rem; margin-top: 4px; }
+.count.plain { position: static; display: inline-flex; }
+.grenze { border: 3px solid var(--ink); border-radius: var(--r); background: var(--surface); padding: 18px 20px; font-size: 1.12rem; line-height: 1.4; font-weight: 700; margin: 0 0 16px; }
+.wipe { min-height: 48px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 999px; background: var(--surface); color: var(--ink); font-family: var(--mono); font-weight: 700; font-size: .9rem; cursor: pointer; }
+.wipe:hover { box-shadow: 0 0 0 3px var(--pink); }
+
+/* Weiter */
+.days { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.days li { margin: 0; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px 18px; border-top: 6px solid var(--violet); }
+.days li:nth-child(2) { border-top-color: var(--pink-deep); }
+.days li:nth-child(3) { border-top-color: var(--ink); }
+.days .day { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.days strong { display: block; font-family: var(--mono); font-size: 1.3rem; margin: 2px 0 6px; }
+.places { counter-reset: p; list-style: none; padding: 0; margin: 0; }
+.places li { counter-increment: p; position: relative; margin: 0; padding: 14px 0 14px 46px; border-top: 1px solid var(--line); }
+.places li:first-child { border-top: 0; padding-top: 0; }
+.places li::before { content: counter(p); position: absolute; left: 0; top: 14px; width: 32px; height: 32px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; font-family: var(--mono); font-weight: 700; font-size: .9rem; }
+.places li:first-child::before { top: 0; }
+.places strong { display: block; }
+
+/* Quiz, Hefte, Fuß */
+.quiz details { background: var(--surface); border: 0; border-radius: 16px; box-shadow: var(--shadow); margin: 0 0 10px; padding: 4px 18px; }
+.quiz summary { font-family: var(--sans); font-size: 1.05rem; line-height: 1.3; min-height: 56px; padding: 10px 0; }
+.quiz details p { padding: 0 0 12px 27px; }
+.books { display: grid; gap: 12px; margin: 0 0 16px; }
+.book { display: block; background: var(--surface); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); text-decoration: none; border-left: 8px solid var(--violet); }
+.book + .book { border-left-color: var(--pink-deep); }
+.book small { display: block; font-family: var(--mono); font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-deep); }
+.book strong { display: block; font-family: var(--mono); font-size: 1.15rem; margin: 2px 0 6px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.book span { display: block; font-size: .97rem; }
+.book:hover { box-shadow: 0 0 0 3px var(--pink), var(--shadow); }
+footer { margin-top: 72px; padding-top: 22px; border-top: 2px solid var(--line); font-size: .95rem; }
+footer p { margin: 0 0 10px; }
+footer .edition { margin-top: 18px; }
+/* Textlinks mit 44 px Tippfläche. Sie bleiben inline, damit die Zeilen nicht auseinanderrücken. */
+.kk-body .note a, .card p a, .places a, .days a, footer a { padding: 13px 0; }
+
+@media (min-width: 640px) {
+  .wrap { padding: 56px 24px 96px; }
+  .cta, .ways, .cols, .books { grid-template-columns: 1fr 1fr; }
+  .days { grid-template-columns: repeat(3, 1fr); }
+  .ans-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ans label span { padding: 8px 10px; font-size: .9rem; gap: 8px; }
+  .card, .pk, .frage { padding: 26px 28px; }
+  .hausordnung { padding: 32px 36px; }
+  h2 { margin-top: 96px; font-size: 1.6rem; }
+  .toc { justify-content: space-between; }
+  .three { grid-template-columns: repeat(3, 1fr); }
+  .three li { flex-direction: column; gap: 6px; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff; }
+  body { font-size: 10.5pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .toc, .cta, .copy, .wipe, .skip, .nojs, .status { display: none !important; }
+  .print-only { display: block !important; }
+  .count { position: static; background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+  h2 { margin-top: 28px; break-after: avoid; }
+  .card, .pk, .frage, .kk, .col, .hooks li, .days li, .quiz details, .book { border: 1px solid var(--soft); break-inside: avoid; }
+  .pk, .frage, .kk { break-inside: auto; }
+  .step, .ans, pre, .merksatz, details > p { break-inside: avoid; }
+  h3, h4, .pk-top, .kk-head, .lab, .fnum, summary { break-after: avoid; }
+  /* Kein Weg gewählt: beide Runden drucken. Die id schlägt [hidden]. */
+  html:not(:has(.way[aria-current])) #spiel, html:not(:has(.way[aria-current])) #server { display: block !important; }
+  #wahl-hinweis { display: none !important; }
+  .kk-body .note a, .card p a, .places a, .days a, footer a { padding: 0; }
+  /* Alle Tipps aufgeklappt drucken, auch wenn sie am Bildschirm zu sind */
+  details::details-content { content-visibility: visible; display: block; height: auto; }
+  summary::before { display: none; }
+  .kk pre.file { white-space: pre-wrap; background: #fff; color: var(--ink); border: 1px solid var(--soft); }
+  .sign input { border-bottom: 1.5px solid var(--ink); background: #fff; }
+  /* Linkziele ausschreiben, damit Papier einen Weg zu den Links hat */
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-family: var(--sans); font-weight: 400; font-size: .9em; overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#pruefen">Zum Inhalt springen</a>
+<main class="wrap">
+
+<header class="hero">
+  <p class="kicker"><span class="num">02.</span>Break It. <span class="sep">/</span> <span class="num">03.</span>Build It.</p>
+  <h1>Vibe <span>Check</span></h1>
+  <p class="lead">Erst prüfen, dann besser bauen.</p>
+  <p class="cta">
+    <a class="btn primary" href="#pruefen">Ich will meine App prüfen</a>
+    <a class="btn" href="#bauen">Ich will besser bauen</a>
+  </p>
+  <p class="edition">Ausgabe 12/2026 · Stand 12.12.2026</p>
+</header>
+
+<nav class="toc" aria-label="Inhalt">
+  <a href="#regeln"><span>01</span>Regeln</a>
+  <a href="#pruefen"><span>02</span>Prüfen</a>
+  <a href="#bauen"><span>03</span>Bauen</a>
+  <a href="#saetze"><span>04</span>Sätze</a>
+  <a href="#vorlagen"><span>05</span>Vorlagen</a>
+  <a href="#haken"><span>06</span>Haken</a>
+  <a href="#weiter"><span>07</span>Weiter</a>
+</nav>
+
+<div class="hausordnung" id="regeln">
+  <h2><span class="num">01.</span>Hausordnung</h2>
+  <p><strong>Mit Erlaubnis ist Hacken ein Beruf. Ohne Erlaubnis ist es eine Straftat.</strong></p>
+  <p>Teste nur deine eigene App. Fremde Apps nur mit schriftlicher Erlaubnis.</p>
+</div>
+
+<!-- ================= 02 Prüfen ================= -->
+<section id="pruefen">
+  <h2><span class="num">02.</span>Was für eine App hast du?</h2>
+  <p class="intro">Mit vier Fragen kannst du jede App prüfen. Wähl deinen Weg. Die Wahl steht in der Adresse, du kannst sie als Lesezeichen speichern.</p>
+  <div class="ways">
+    <a class="way" href="#spiel"><strong>Spiel im Browser, ohne Server</strong><span>Die kurze Runde: acht Karten.</span></a>
+    <a class="way" href="#server"><strong>Mit Server, Login oder Datenbank</strong><span>Die vier Fragen: vier Karten.</span></a>
+  </div>
+  <p class="note" id="wahl-hinweis" hidden>Tipp auf einen der beiden Wege. Dann erscheinen deine Karten.</p>
+
+  <div class="card">
+    <h3>So antwortest du</h3>
+    <ul class="legend">
+      <li><i class="s s-n"></i><span><strong>Nichts gefunden:</strong> Du hast den Test gemacht. Er hat nichts gezeigt.</span></li>
+      <li><i class="s s-f"></i><span><strong>Fund!</strong> Der Test hat etwas gezeigt. Jeder Fund ist ein Gewinn.</span></li>
+      <li><i class="s s-r"></i><span><strong>Repariert:</strong> Du hast den Fund behoben und den Test wiederholt.</span></li>
+      <li><i class="s s-x"></i><span><strong>Trifft nicht zu:</strong> Das hat deine App nicht.</span></li>
+    </ul>
+    <p class="note" style="margin-top:14px"><span class="jsonly">Deine Antworten liegen nur in diesem Browser. Dein Browser kann sie wieder löschen. </span>Für die Tests mit F12 brauchst du einen Laptop. Am Handy gibt es keine Entwicklertools.</p>
+    <p class="note nojs">Ohne JavaScript speichert die Seite deine Antworten nicht.</p>
+    <p class="note" id="nostore" hidden>Dein Browser lässt hier kein Speichern zu. Deine Antworten gelten nur, bis du die Seite schließt.</p>
+  </div>
+
+  <!-- ---------- 2a Die kurze Runde ---------- -->
+  <section id="spiel">
+    <h3 class="round-title">Die kurze Runde</h3>
+    <p>Deine App läuft nur im Browser, ohne eigenen Server, zum Beispiel dein Spiel vom Event? Dann reicht die kurze Runde.</p>
+    <p class="count"><b>Kurze Runde</b><span data-count="spiel" aria-live="polite">8 Karten</span></p>
+
+    <article class="pk">
+      <div class="pk-top"><span class="punkt">0.1</span><span class="tag need">Laptop nötig</span></div>
+      <h4 class="satz">Ein Checkpoint ist gesetzt.</h4>
+      <div class="step"><span class="lab">Prüfen</span><p>Öffne ein Terminal in deinem Projektordner. Gib dort ein:</p><pre class="cmd">git status</pre></div>
+      <div class="step"><span class="lab">Erwartet</span><p>Git meldet „nichts zu committen“ (englisch: „nothing to commit“). Steht dort etwas anderes: erst einen Checkpoint setzen.</p></div>
+      <details>
+        <summary>Gefunden? So reparierst du es</summary>
+        <p>Liegt in deinem Ordner eine <code>.env</code>? Dann mach zuerst Karte 2.3.</p>
+        <p>Checkpoint setzen:</p>
+        <pre class="cmd">git add -A
+git commit -m "Checkpoint vor dem Test"</pre>
+        <p><strong>Zurück:</strong> <code>git stash -u</code> räumt alle Änderungen an deinen Dateien beiseite, die noch nicht committet sind, auch neue Dateien. <code>git stash pop</code> holt sie zurück.</p>
+        <p><strong>Achtung:</strong> Git sichert nur Dateien im Projekt. Inhalte einer Datenbank, Dateien in <code>.gitignore</code> und alles bei einem Online-Dienst kommen so nicht zurück.</p>
+      </details>
+      <fieldset class="ans" data-punkt="0.1">
+        <legend>Dein Ergebnis bei 0.1</legend>
+        <div class="ans-grid">
+          <label><input type="radio" name="spiel-0.1" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+          <label><input type="radio" name="spiel-0.1" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+          <label><input type="radio" name="spiel-0.1" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+          <label><input type="radio" name="spiel-0.1" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+        </div>
+      </fieldset>
+    </article>
+
+    <article class="pk">
+      <div class="pk-top"><span class="punkt">1.1</span><span class="tag">Handy</span></div>
+      <h4 class="satz">Du weißt, was deine App speichert und was sie kostet.</h4>
+      <div class="step"><span class="lab">Prüfen</span><p>Schreib drei Dinge auf, die dein Spiel speichert. Wo liegen sie: im Browser, in einer Datei?</p></div>
+      <div class="step"><span class="lab">Erwartet</span><p>Deine Liste steht. „Nichts“ ist eine gültige Antwort.</p></div>
+      <details>
+        <summary>Gefunden? So reparierst du es</summary>
+        <p>Steht etwas auf der Liste, das dein Spiel nicht braucht? Frag bei jedem Eintrag: Brauchen wir das?</p>
+        <p>Was du nicht speicherst, kann dir niemand klauen.</p>
+      </details>
+      <fieldset class="ans" data-punkt="1.1">
+        <legend>Dein Ergebnis bei 1.1</legend>
+        <div class="ans-grid">
+          <label><input type="radio" name="spiel-1.1" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+          <label><input type="radio" name="spiel-1.1" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+          <label><input type="radio" name="spiel-1.1" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+          <label><input type="radio" name="spiel-1.1" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+        </div>
+      </fieldset>
+    </article>
+
+    <article class="pk">
+      <div class="pk-top"><span class="punkt">2.1</span><span class="tag need">Laptop nötig</span></div>
+      <h4 class="satz">Im Browser-Code stehen keine Geheimnisse.</h4>
+      <div class="step"><span class="lab">Prüfen</span><p>App öffnen, F12 drücken (das öffnet die Entwicklertools), dann Strg+Shift+F (Mac: Cmd+Option+F). Das durchsucht alle geladenen Dateien. Such nach <code>sk-</code>, <code>eyJ</code> und <code>AIza</code>. Such nicht nach „key“.</p></div>
+      <div class="step"><span class="lab">Erwartet</span><p>Kein Treffer. <code>keydown</code> und <code>event.key</code> sind harmlos, die stehen in fast jedem Spiel.</p></div>
+      <details>
+        <summary>Gefunden? So reparierst du es</summary>
+        <p>Was der Browser bekommt, kann jeder lesen. Der Schlüssel gilt als geleakt: beim Anbieter sperren und neu erzeugen (Checkliste 2.5).</p>
+        <p>Geheime Schlüssel gehören nur auf einen Server. Der Browser fragt deinen Server, dein Server fragt die KI.</p>
+      </details>
+      <fieldset class="ans" data-punkt="2.1">
+        <legend>Dein Ergebnis bei 2.1</legend>
+        <div class="ans-grid">
+          <label><input type="radio" name="spiel-2.1" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+          <label><input type="radio" name="spiel-2.1" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+          <label><input type="radio" name="spiel-2.1" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+          <label><input type="radio" name="spiel-2.1" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+        </div>
+      </fieldset>
+    </article>
+
+    <article class="pk">
+      <div class="pk-top"><span class="punkt">2.3</span><span class="tag need">Laptop nötig</span></div>
+      <h4 class="satz">.env steht in .gitignore.</h4>
+      <div class="step"><span class="lab">Prüfen</span><p>Öffne ein Terminal in deinem Projektordner. Gib dort ein:</p><pre class="cmd">git ls-files .env</pre></div>
+      <div class="step"><span class="lab">Erwartet</span><p>Der Befehl gibt nichts aus. Gegenprobe: <code>git check-ignore -v .env</code> muss eine Zeile ausgeben.</p></div>
+      <details>
+        <summary>Gefunden? So reparierst du es</summary>
+        <p>Eintragen:</p>
+        <pre class="cmd">echo ".env" &gt;&gt; .gitignore</pre>
+        <p>Nur wenn <code>git ls-files .env</code> etwas ausgegeben hat, nimmst du die Datei auch aus Git heraus:</p>
+        <pre class="cmd">git rm --cached .env</pre>
+        <p>War <code>.env</code> schon einmal im Repo: weiter mit 2.4 und 2.5 in der Checkliste.</p>
+      </details>
+      <fieldset class="ans" data-punkt="2.3">
+        <legend>Dein Ergebnis bei 2.3</legend>
+        <div class="ans-grid">
+          <label><input type="radio" name="spiel-2.3" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+          <label><input type="radio" name="spiel-2.3" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+          <label><input type="radio" name="spiel-2.3" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+          <label><input type="radio" name="spiel-2.3" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+        </div>
+      </fieldset>
+    </article>
+
+    <article class="pk">
+      <div class="pk-top"><span class="punkt">2.11</span><span class="tag">Handy</span></div>
+      <h4 class="satz">Schlüssel landen nicht in Chats und Screenshots.</h4>
+      <div class="step"><span class="lab">Prüfen</span><p>Hast du je einen echten Schlüssel in einen KI-Chat, auf Discord oder in einen Screenshot kopiert? War er in einem Stream oder Video zu sehen?</p></div>
+      <div class="step"><span class="lab">Erwartet</span><p>Nein. Bei Ja gilt der Schlüssel als geleakt. Das ist ein Fund.</p></div>
+      <details>
+        <summary>Gefunden? So reparierst du es</summary>
+        <p>Den Schlüssel beim Anbieter sperren und neu erzeugen. Erst danach aufräumen (Checkliste 2.5).</p>
+        <p>Zeig der KI nur Platzhalter, zum Beispiel <code>OPENAI_API_KEY=dein-key</code>. Den echten Wert trägst du selbst in die <code>.env</code> ein.</p>
+      </details>
+      <fieldset class="ans" data-punkt="2.11">
+        <legend>Dein Ergebnis bei 2.11</legend>
+        <div class="ans-grid">
+          <label><input type="radio" name="spiel-2.11" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+          <label><input type="radio" name="spiel-2.11" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+          <label><input type="radio" name="spiel-2.11" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+          <label><input type="radio" name="spiel-2.11" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+        </div>
+      </fieldset>
+    </article>
+
+    <article class="pk">
+      <div class="pk-top"><span class="punkt">3.3</span><span class="tag">Handy oder Laptop</span></div>
+      <h4 class="satz">Eingaben bleiben Text, nie HTML.</h4>
+      <div class="step"><span class="lab">Prüfen</span><p>Nenn dich im Namensfeld so:</p><pre class="cmd">&lt;b&gt;Mia&lt;/b&gt;</pre></div>
+      <div class="step"><span class="lab">Erwartet</span><p>Du siehst den Namen mit den spitzen Klammern. Erscheint er fett, wird deine Eingabe als HTML ausgeführt. Das ist ein Fund.</p></div>
+      <details>
+        <summary>Gefunden? So reparierst du es</summary>
+        <p><code>textContent</code> statt <code>innerHTML</code>. In React kein <code>dangerouslySetInnerHTML</code>. Muss es HTML sein: mit DOMPurify bereinigen. Das gilt auch für KI-Antworten und Markdown.</p>
+      </details>
+      <fieldset class="ans" data-punkt="3.3">
+        <legend>Dein Ergebnis bei 3.3</legend>
+        <div class="ans-grid">
+          <label><input type="radio" name="spiel-3.3" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+          <label><input type="radio" name="spiel-3.3" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+          <label><input type="radio" name="spiel-3.3" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+          <label><input type="radio" name="spiel-3.3" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+        </div>
+      </fieldset>
+    </article>
+
+    <article class="pk">
+      <div class="pk-top"><span class="punkt">0.4</span><span class="tag need">Laptop nötig</span></div>
+      <h4 class="satz">KI-Aussagen sind geprüft.</h4>
+      <div class="step"><span class="lab">Prüfen</span><p>Nimm eine Behauptung deiner KI, zum Beispiel „Erledigt“ oder „Alle Tests laufen“. Prüf sie selbst nach: Probier den Fix aus oder lass die Tests selbst laufen.</p></div>
+      <div class="step"><span class="lab">Erwartet</span><p>Du hast das Ergebnis selbst gesehen. Stimmt die Behauptung nicht, ist das ein Fund.</p></div>
+      <details>
+        <summary>Gefunden? So reparierst du es</summary>
+        <p>Die KI meldet manchmal Erfolg, ohne es ausprobiert zu haben. Sag ihr, was du gesehen hast, und kopier die ganze Fehlermeldung. „Geht nicht“ ist kein Kontext.</p>
+      </details>
+      <fieldset class="ans" data-punkt="0.4">
+        <legend>Dein Ergebnis bei 0.4</legend>
+        <div class="ans-grid">
+          <label><input type="radio" name="spiel-0.4" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+          <label><input type="radio" name="spiel-0.4" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+          <label><input type="radio" name="spiel-0.4" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+          <label><input type="radio" name="spiel-0.4" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+        </div>
+      </fieldset>
+    </article>
+
+    <article class="pk">
+      <div class="pk-top"><span class="punkt">5.4</span><span class="tag">Ohne Gerät</span></div>
+      <h4 class="satz">Ich kann jede Änderung erklären.</h4>
+      <div class="step"><span class="lab">Prüfen</span><p>Erklär deiner Nachbarin oder deinem Nachbarn die letzte Änderung an deiner App. Allein zu Hause? Dann erklär sie jemandem aus deiner Familie, einer Freundin oder einem Freund.</p></div>
+      <div class="step"><span class="lab">Erwartet</span><p>Die Person hat es verstanden.</p></div>
+      <div class="sign">
+        <label for="zweiter-blick">Zweiter Blick von:</label>
+        <input id="zweiter-blick" type="text" autocomplete="off" autocapitalize="words" spellcheck="false">
+        <p class="note" style="margin-top:6px">Dieses Feld wird nicht gespeichert.</p>
+      </div>
+      <details>
+        <summary>Gefunden? So reparierst du es</summary>
+        <p>Lies den Diff. Das ist der Vorher-nachher-Vergleich, den <code>git diff</code> zeigt. Hat die KI mehr geändert als gefragt? Dann nachfragen oder zurückdrehen.</p>
+        <p><code>git status</code> zeigt auch neue Dateien, <code>git diff</code> nur geänderte. Neue Dateien öffnest und liest du selbst.</p>
+        <p>Was du nicht erklären kannst, gehört nicht in deine App.</p>
+      </details>
+      <fieldset class="ans" data-punkt="5.4">
+        <legend>Dein Ergebnis bei 5.4</legend>
+        <div class="ans-grid">
+          <label><input type="radio" name="spiel-5.4" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+          <label><input type="radio" name="spiel-5.4" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+          <label><input type="radio" name="spiel-5.4" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+          <label><input type="radio" name="spiel-5.4" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+        </div>
+      </fieldset>
+    </article>
+
+    <div class="card">
+      <h3>Nicht in der kurzen Runde</h3>
+      <p>Die Punkte 2.2, 3.1 und 3.2 brauchen einen Server, 2.8 und 2.9 fremde Pakete. Sie werden wichtig, sobald deine App eine Online-Bestenliste, ein Login oder eine Datenbank bekommt.</p>
+      <p>Schummeln im eigenen Browser lässt sich nicht verhindern. Es ist harmlos, solange es nur dich trifft. Bau dafür keinen Server.</p>
+    </div>
+  </section>
+
+  <!-- ---------- 2b Die vier Fragen ---------- -->
+  <section id="server">
+    <h3 class="round-title">Die vier Fragen</h3>
+    <p>Frage 1 kommt immer zuerst: Sie entscheidet, wie gründlich der Rest sein muss. Teste nur mit Testdaten und Testkonten, nie mit echten.</p>
+    <p class="count"><b>Vier Fragen</b><span data-count="server" aria-live="polite">4 Karten</span></p>
+
+    <article class="frage pk-host">
+      <p class="fnum">Frage 1</p>
+      <h3>Was ist hier wertvoll?</h3>
+      <p class="bild">Wertvoll ist nicht der Rucksack, sondern Wohnungsschlüssel und Ausweis darin. In deiner App: Daten deiner Freunde, dein API-Key, dein KI-Budget, dein Ruf.</p>
+      <p class="merksatz"><span class="lab">Merksatz</span>Was du nicht speicherst, kann dir niemand klauen.</p>
+      <div class="test">
+        <div class="pk-top"><span class="punkt">1.1</span><span class="tag">Handy</span></div>
+        <h4 class="satz">Du weißt, was deine App speichert und was sie kostet.</h4>
+        <div class="step"><span class="lab">Prüfen</span><p>Schreib auf: Welche Daten? Wo liegen sie (Browser, Datenbank, Dateien, Logs)? Wer darf sie sehen? Was kostet bei jeder Nutzung Geld?</p></div>
+        <div class="step"><span class="lab">Erwartet</span><p>Deine Liste steht. Bei jedem Eintrag weißt du, wozu die App ihn braucht.</p></div>
+        <details>
+          <summary>Gefunden? So reparierst du es</summary>
+          <p>Nur sammeln, was die App wirklich braucht. Geburtstag, Adresse, Telefonnummer oder genauer Standort sind fast nie nötig.</p>
+          <p>Limits für alles, was Geld kostet.</p>
+        </details>
+        <fieldset class="ans" data-punkt="1.1">
+          <legend>Dein Ergebnis bei 1.1</legend>
+          <div class="ans-grid">
+            <label><input type="radio" name="server-1.1" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+            <label><input type="radio" name="server-1.1" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+            <label><input type="radio" name="server-1.1" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+            <label><input type="radio" name="server-1.1" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+          </div>
+        </fieldset>
+        <p class="heft">Alle Punkte dazu in der Checkliste: 1.1 bis 1.6</p>
+      </div>
+    </article>
+
+    <article class="frage pk-host">
+      <p class="fnum">Frage 2</p>
+      <h3>Was liegt offen herum?</h3>
+      <p class="bild">Der Tresorcode klebt auf einem Post-it an der Kasse. Oder er steht noch im Kassenbuch, nur durchgestrichen. In deiner App: Schlüssel im Quelltext der Seite oder in einem alten Git-Commit.</p>
+      <p class="merksatz"><span class="lab">Merksatz</span>Was der Browser bekommt, kann jeder lesen. Und Git vergisst nichts.</p>
+      <div class="test">
+        <div class="pk-top"><span class="punkt">2.1</span><span class="tag need">Laptop nötig</span></div>
+        <h4 class="satz">Im Browser-Code stehen keine Geheimnisse.</h4>
+        <div class="step"><span class="lab">Prüfen</span><p>App öffnen, F12 drücken (das öffnet die Entwicklertools), dann Strg+Shift+F (Mac: Cmd+Option+F). Das durchsucht alle geladenen Dateien. Such nach <code>sk-</code>, <code>eyJ</code> und <code>AIza</code>. Such nicht nach „key“.</p></div>
+        <div class="step"><span class="lab">Erwartet</span><p>Kein Treffer. <code>keydown</code> und <code>event.key</code> sind harmlos.</p><p>Ein Treffer bei <code>eyJ</code> ist nicht automatisch schlimm: Der Anon-Key von Supabase und dein eigenes Login-Token beginnen auch so.</p></div>
+        <details>
+          <summary>Gefunden? So reparierst du es</summary>
+          <p>Einmal draußen: beim Anbieter sperren und neu erzeugen (Checkliste 2.5).</p>
+          <p>Geheime Schlüssel nur auf dem Server. Der Browser fragt deinen Server, dein Server fragt die KI.</p>
+          <p>Schlüssel in <code>.env</code>. Die Datei wird nie mitgespeichert (<code>.gitignore</code>).</p>
+        </details>
+        <fieldset class="ans" data-punkt="2.1">
+          <legend>Dein Ergebnis bei 2.1</legend>
+          <div class="ans-grid">
+            <label><input type="radio" name="server-2.1" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+            <label><input type="radio" name="server-2.1" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+            <label><input type="radio" name="server-2.1" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+            <label><input type="radio" name="server-2.1" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+          </div>
+        </fieldset>
+        <p class="heft">Alle Punkte dazu in der Checkliste: 2.1 bis 2.11</p>
+      </div>
+    </article>
+
+    <article class="frage pk-host">
+      <p class="fnum">Frage 3</p>
+      <h3>Wem glaubt die App?</h3>
+      <p class="bild">Ein Kunde klebt das Preisschild um. Die Kasse glaubt dem Schild statt dem System. Die KI in deiner App ist wie jemand am ersten Arbeitstag, der es allen recht machen will: Sie befolgt jeden Zettel, auch die von Fremden.</p>
+      <p class="merksatz"><span class="lab">Merksatz</span>Der Server entscheidet. Eingaben sind nur Text.</p>
+      <div class="test">
+        <div class="pk-top"><span class="punkt">3.2</span><span class="tag">Handy oder Laptop</span></div>
+        <h4 class="satz">Jede Eingabe wird auf dem Server geprüft.</h4>
+        <div class="step"><span class="lab">Prüfen</span><p>Probier in deinen Eingabefeldern: negative Zahlen, 0, riesige Zahlen, Kommazahlen, Buchstaben im Zahlenfeld, leere Felder, 10.000 Zeichen und Emojis.</p></div>
+        <div class="step"><span class="lab">Erwartet</span><p>Die App lehnt ab, mit einer freundlichen Meldung. Rechnet sie mit dem Unsinn einfach weiter, ist das ein Fund.</p></div>
+        <details>
+          <summary>Gefunden? So reparierst du es</summary>
+          <p>Für jedes Feld festlegen: Typ, erlaubter Bereich, Höchstlänge. Am einfachsten mit einer Schema-Bibliothek wie zod (JavaScript) oder Pydantic (Python).</p>
+          <p>Prüfungen im Browser sind nur Komfort. Was der Browser schickt, ist nur ein Vorschlag.</p>
+        </details>
+        <fieldset class="ans" data-punkt="3.2">
+          <legend>Dein Ergebnis bei 3.2</legend>
+          <div class="ans-grid">
+            <label><input type="radio" name="server-3.2" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+            <label><input type="radio" name="server-3.2" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+            <label><input type="radio" name="server-3.2" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+            <label><input type="radio" name="server-3.2" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+          </div>
+        </fieldset>
+        <p class="heft">Alle Punkte dazu in der Checkliste: 3.1 bis 3.7</p>
+      </div>
+    </article>
+
+    <article class="frage pk-host">
+      <p class="fnum">Frage 4</p>
+      <h3>Wer darf was?</h3>
+      <p class="bild">Wer die Nummer auf dem Abholschein ändert, bekommt ein fremdes Paket. Die Lagertür ist mit „Nur Personal“ beschriftet. Abgeschlossen ist sie nicht.</p>
+      <p class="merksatz"><span class="lab">Merksatz</span>Eingeloggt sein ist nicht dasselbe wie dürfen. Jede Aktion braucht zwei Prüfungen: Wer bist du? Darfst du genau das?</p>
+      <div class="test">
+        <div class="pk-top"><span class="punkt">4.2</span><span class="tag need">Laptop nötig</span></div>
+        <h4 class="satz">Fremde Daten bleiben fremd: der Zwei-Konten-Test.</h4>
+        <div class="step"><span class="lab">Prüfen</span><p>Konto A im normalen Fenster, Konto B im privaten Fenster. A legt etwas an. Kopier die Adresse oder die ID und öffne sie als B. Ändere auch Nummern in Adressen, etwa <code>/api/orders/17</code> zu <code>/18</code>.</p></div>
+        <div class="step"><span class="lab">Erwartet</span><p>B darf nichts von A sehen, ändern oder löschen.</p></div>
+        <details>
+          <summary>Gefunden? So reparierst du es</summary>
+          <p>Bei jeder Anfrage prüft der Server: Gehört dieser Datensatz der eingeloggten Person? Zufällige IDs erschweren das Raten, ersetzen die Prüfung aber nicht.</p>
+          <p>Login nicht selbst bauen. Mit Datenbank: Zugriffsregeln einschalten.</p>
+        </details>
+        <fieldset class="ans" data-punkt="4.2">
+          <legend>Dein Ergebnis bei 4.2</legend>
+          <div class="ans-grid">
+            <label><input type="radio" name="server-4.2" value="n"><span><i class="s s-n"></i>Nichts gefunden</span></label>
+            <label><input type="radio" name="server-4.2" value="f"><span><i class="s s-f"></i>Fund!</span></label>
+            <label><input type="radio" name="server-4.2" value="r"><span><i class="s s-r"></i>Repariert</span></label>
+            <label><input type="radio" name="server-4.2" value="x"><span><i class="s s-x"></i>Trifft nicht zu</span></label>
+          </div>
+        </fieldset>
+        <p class="heft">Alle Punkte dazu in der Checkliste: 4.1 bis 4.10</p>
+      </div>
+    </article>
+
+    <div class="card">
+      <h3>Und danach</h3>
+      <p>Das war ein Test pro Frage. Die ganze Liste steht in der <a href="#hefte">Checkliste</a>. Für dich zählen alle Punkte mit dem Etikett IMMER und alle, die zu deinem Steckbrief passen. Im Steckbrief kreuzt du vorn in der Checkliste an, was deine App hat.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ================= 03 Bauen ================= -->
+<section id="bauen">
+  <h2><span class="num">03.</span>Besser bauen</h2>
+  <p class="intro">Die Checkliste fragt: Hält deine App einem Angriff stand? Der Baukasten fragt: Wie baust du so, dass von Anfang an weniger kaputtgeht?</p>
+
+  <div class="card">
+    <h3>Der Kreislauf</h3>
+    <ol class="loop">
+      <li><strong>Spec</strong>Schreib in <code>spec.md</code>: das Ziel, „Darf nie passieren“ und „Fertig, wenn“.</li>
+      <li><strong>Plan prüfen</strong>Die KI plant erst und baut noch nicht. Passt der Plan zur Spec? Jede Aufgabe passt in einen Satz.</li>
+      <li><strong>Tests zuerst, einmal rot sehen</strong>Erst Tests schreiben lassen und starten: Sie müssen rot sein. Ein Test, der nie rot war, beweist nichts.</li>
+      <li><strong>Klein bauen</strong>Eine Aufgabe nach der anderen, bis die Tests grün sind. <code>node --test</code> startest du selbst.</li>
+      <li><strong><span class="mono">git status</span> und <span class="mono">git diff</span> lesen</strong><code>git status</code> zeigt auch neue Dateien, <code>git diff</code> nur geänderte. Neue Dateien öffnest und liest du selbst.</li>
+      <li><strong>Checkpoint</strong><code>git add -A</code> und <code>git commit -m "…"</code>, mit einer klaren Nachricht.</li>
+      <li class="back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M18.5 1.8v5h-5"/></svg>Und dann wieder von vorn bei 1: nächstes Feature, neuer Abschnitt in spec.md.</li>
+    </ol>
+  </div>
+
+  <ol class="three">
+    <li>Erst der Plan, dann der Bau.</li>
+    <li>Die KI baut. Du entscheidest.</li>
+    <li>Fertig ist, was geprüft ist.</li>
+  </ol>
+
+  <h3 class="sub">Bitte oder Riegel</h3>
+  <div class="cols">
+    <div class="col bitte">
+      <h4>Bitte</h4>
+      <p class="sub">Darum kannst du die KI nur bitten.</p>
+      <ul>
+        <li><strong>Ein Satz im Prompt.</strong> Zum Beispiel: „Ändere keinen Test, damit er grün wird.“</li>
+        <li><strong>Eine Regel in AGENTS.md.</strong> Zum Beispiel: „Nie Daten löschen, ohne zu fragen.“</li>
+      </ul>
+    </div>
+    <div class="col riegel">
+      <h4>Riegel</h4>
+      <p class="sub">Das hält auch, wenn die KI nicht mitmacht.</p>
+      <ul>
+        <li><strong>Ein Test.</strong> Du startest ihn selbst. Rot heißt: nicht übernehmen.</li>
+        <li><strong>.gitignore.</strong> Was dort steht, wird nicht mitgespeichert.</li>
+        <li><strong>Du liest den Diff.</strong> Erst danach kommt der Checkpoint.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="grenze">Leitplanken sind Hinweise, keine Garantie. Prüfen bleibt nötig.</p>
+</section>
+
+<!-- ================= 04 Sätze an die KI ================= -->
+<section id="saetze">
+  <h2><span class="num">04.</span>Sätze an die KI</h2>
+  <p class="intro">Sechs Sätze zum Kopieren. Lies einen Satz, bevor du ihn deiner KI gibst.</p>
+  <p>Die KI findet nicht alles, und sie behauptet manchmal Dinge, die nicht stimmen. Ein Satz ersetzt das eigene Testen nicht.</p>
+  <p class="note nojs">Zum Kopieren: lange in das Feld drücken, Text markieren, „Kopieren“ wählen.</p>
+
+  <article class="kk">
+    <div class="kk-head"><h3><small>Satz 1</small>Review: alle vier Fragen</h3><button type="button" class="copy" data-copy="s1" hidden>Kopieren</button></div>
+    <div class="kk-body">
+      <p class="pre-note">In einem neuen Chat (<code>/new</code>):</p>
+      <pre class="prompt" id="s1" tabindex="0">Geh meine App mit den vier Fragen durch: Was ist hier wertvoll? Was liegt offen herum? Wem glaubt die App? Wer darf was? Nenne zu jedem Fund Datei und Zeile und wie ich ihn selbst nachprüfe. Ändere noch keinen Code.</pre>
+      <p class="status" role="status" data-status="s1"></p>
+    </div>
+  </article>
+
+  <article class="kk">
+    <div class="kk-head"><h3><small>Satz 2</small>Fix</h3><button type="button" class="copy" data-copy="s2" hidden>Kopieren</button></div>
+    <div class="kk-body">
+      <p class="pre-note">Ersetz die eckigen Klammern durch deinen Fund.</p>
+      <pre class="prompt" id="s2" tabindex="0">In meiner App gibt es diese Lücke: [Was passiert]. So stellt man sie nach: [Schritte]. Erklär mir zuerst, warum das passiert. Schlag dann den kleinsten Fix vor, der das Problem auf dem Server löst, und schreib einen Test, der genau diesen Angriff prüft. Ändere nichts anderes. Hat meine App keinen Server, bau keinen ein: Sag mir, ab wann ich einen brauche.</pre>
+      <p class="status" role="status" data-status="s2"></p>
+    </div>
+  </article>
+
+  <article class="kk">
+    <div class="kk-head"><h3><small>Satz 3</small>Tests zuerst, Teil 1: nur die Tests</h3><button type="button" class="copy" data-copy="s3" hidden>Kopieren</button></div>
+    <div class="kk-body">
+      <pre class="prompt" id="s3" tabindex="0">Schreib nur die Tests für dieses Feature, auch für die Sonderfälle. Starte sie und zeig mir, dass sie rot sind. Dann stopp.</pre>
+      <p class="status" role="status" data-status="s3"></p>
+      <p class="pre-note">Jetzt du: Tests lesen, Checkpoint setzen.</p>
+    </div>
+  </article>
+
+  <article class="kk">
+    <div class="kk-head"><h3><small>Satz 4</small>Tests zuerst, Teil 2: jetzt bauen</h3><button type="button" class="copy" data-copy="s4" hidden>Kopieren</button></div>
+    <div class="kk-body">
+      <pre class="prompt" id="s4" tabindex="0">Jetzt bauen: eine Aufgabe nach der anderen, bis die Tests grün sind. Ändere keinen Test, damit er grün wird. Wenn ein Test falsch ist, sag es mir zuerst.</pre>
+      <p class="status" role="status" data-status="s4"></p>
+    </div>
+  </article>
+
+  <article class="kk">
+    <div class="kk-head"><h3><small>Satz 5</small>Zweiter Blick</h3><button type="button" class="copy" data-copy="s5" hidden>Kopieren</button></div>
+    <div class="kk-body">
+      <p class="pre-note">In einem neuen Chat (<code>/new</code>):</p>
+      <pre class="prompt" id="s5" tabindex="0">Prüf diese Änderung wie ein strenger Reviewer. Lies zuerst spec.md und den Diff. Passt sie zur Spec? Was fehlt in den Tests? Was ist unnötig kompliziert? Nenne nur, was kaputtgehen kann. Geschmack lass weg. Nenne Datei und Zeile. Ändere noch nichts.</pre>
+      <p class="status" role="status" data-status="s5"></p>
+    </div>
+  </article>
+
+  <article class="kk">
+    <div class="kk-head"><h3><small>Satz 6</small>Lernen statt abgeben</h3><button type="button" class="copy" data-copy="s6" hidden>Kopieren</button></div>
+    <div class="kk-body">
+      <pre class="prompt" id="s6" tabindex="0">Erklär mir zuerst die Idee, ohne Code. Dann bau es. Stell mir danach zwei Fragen dazu.</pre>
+      <p class="status" role="status" data-status="s6"></p>
+    </div>
+  </article>
+</section>
+
+<!-- ================= 05 Vorlagen ================= -->
+<section id="vorlagen">
+  <h2><span class="num">05.</span>Vorlagen</h2>
+  <p class="intro">Die Vorlagen aus dem Baukasten als echte Dateien. Kopier nichts aus dem PDF: Dabei gehen Einrückungen verloren, und <code>tests.yml</code> funktioniert dann nicht.</p>
+  <p class="note nojs">Zum Kopieren ohne JavaScript: Öffne die Datei über den Link unter der Karte.</p>
+
+  <article class="kk">
+    <div class="kk-head"><h3 class="fname"><small>Datei</small>spec.md</h3><button type="button" class="copy" data-copy="v-spec" hidden>Kopieren</button></div>
+    <div class="kk-body">
+      <pre class="file wrapfile" id="v-spec" tabindex="0"># Feature: …
+
+Ziel: Was soll danach möglich sein?
+Für wen: Wer benutzt es?
+
+Muss können:
+1. …
+2. …
+
+Darf nie passieren:
+- z. B. fremde Daten sehen
+
+Fertig, wenn:
+- prüfbare Sätze, die ein Test checken kann
+</pre>
+      <p class="status" role="status" data-status="v-spec"></p>
+      <p>Dein Bauplan (Baukasten 1.1). Speichern als <code>spec.md</code>, ganz oben im Projektordner. Nächstes Feature: neuer Abschnitt in derselben Datei.</p>
+      <p class="note">Als Datei: <a href="vorlagen/spec.md">vorlagen/spec.md</a></p>
+    </div>
+  </article>
+
+  <article class="kk">
+    <div class="kk-head"><h3 class="fname"><small>Datei</small>AGENTS-zusatz.md</h3><button type="button" class="copy" data-copy="v-agents" hidden>Kopieren</button></div>
+    <div class="kk-body">
+      <pre class="file wrapfile" id="v-agents" tabindex="0">## Arbeitsweise
+- Erst planen, dann bauen. Bei Unklarheit nachfragen.
+- Keine Schlüssel in den Code. Geheimnisse in .env.
+- Lies .env nicht. Welche Schlüssel es gibt, steht in .env.example.
+- Gib nie den Wert eines Schlüssels aus, auch nicht im Chat.
+- Nach jeder Änderung: Tests laufen lassen.
+- Nie Daten löschen, ohne zu fragen.
+- Erklär jede Änderung in drei Sätzen.
+
+## Befehle
+- Tests: node --test
+- Start: … (dein Startbefehl, genau wie du ihn tippst)
+
+## Git
+- Ein Branch pro Aufgabe. Nie direkt auf main bauen.
+- Kleine Commits. Nachricht: Bereich, dann was sich ändert.
+- Keinen Test ändern, damit er grün wird. Erst fragen.
+
+## Nur für dieses Projekt
+- … (zum Beispiel: Das Spiel muss auf dem Handy laufen.)
+</pre>
+      <p class="status" role="status" data-status="v-agents"></p>
+      <p>Regeln für deine KI (Baukasten 2.1). Häng den Inhalt unten an deine <code>AGENTS.md</code> an. Ersetz die Datei nicht: Was schon drinsteht, bleibt. Gibt es noch keine <code>AGENTS.md</code>, leg sie ganz oben im Projektordner neu an.</p>
+      <p class="note">Als Datei: <a href="vorlagen/AGENTS-zusatz.md">vorlagen/AGENTS-zusatz.md</a></p>
+    </div>
+  </article>
+
+  <article class="kk">
+    <div class="kk-head"><h3 class="fname"><small>Datei</small>gitignore.txt</h3><button type="button" class="copy" data-copy="v-gitignore" hidden>Kopieren</button></div>
+    <div class="kk-body">
+      <pre class="file wrapfile" id="v-gitignore" tabindex="0"># Geheimnisse
+.env
+.env.*
+!.env.example
+
+# Fremde Pakete und Erzeugtes
+node_modules/
+__pycache__/
+.venv/
+dist/
+*.log
+
+# Daten deiner App, zum Beispiel Highscores mit Namen.
+# Legt deine App so eine Datei an? Dann nimm die Raute vor der passenden Zeile weg.
+# Diese Daten liegen dann nicht im Checkpoint und kommen bei einem Reset nicht zurück.
+# *.sqlite
+# *.db
+
+# Betriebssystem und Editor
+.DS_Store
+</pre>
+      <p class="status" role="status" data-status="v-gitignore"></p>
+      <p>Was nie mitgespeichert wird (Baukasten 3.6). Speichern als <code>.gitignore</code>, mit Punkt vorn und ohne <code>.txt</code>, ganz oben im Projektordner.</p>
+      <p class="note">Als Datei: <a href="vorlagen/gitignore.txt">vorlagen/gitignore.txt</a></p>
+    </div>
+  </article>
+
+  <article class="kk">
+    <div class="kk-head"><h3 class="fname"><small>Datei</small>tests.yml</h3><button type="button" class="copy" data-copy="v-tests" hidden>Kopieren</button></div>
+    <div class="kk-body">
+      <pre class="file" id="v-tests" tabindex="0"># Speicherort in deinem Projekt: .github/workflows/tests.yml
+# Achtung: Ohne Testdateien meldet node --test auch grün.
+# Grün zählt nur, wenn in der Ausgabe mehr als 0 Tests stehen.
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# So darf die Prüfung dein Projekt sicher nur lesen.
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: node --test
+</pre>
+      <p class="status" role="status" data-status="v-tests"></p>
+      <p>GitHub startet deine Tests bei jedem Pull Request und bei jedem Push auf main (Baukasten 4.5). Speichern als <code>.github/workflows/tests.yml</code>. Name und Ordner müssen genau stimmen. Dafür brauchst du ein GitHub-Konto.</p>
+      <p class="note">Als Datei: <a href="vorlagen/tests.yml">vorlagen/tests.yml</a></p>
+    </div>
+  </article>
+
+  <div class="card">
+    <h3>Gut zu wissen</h3>
+    <ul>
+      <li>Fragt deine KI, ob sie <code>.env</code> lesen darf: Nein. Welche Schlüssel es gibt, steht in <code>.env.example</code>. Dort stehen nur die Namen, nie die Werte.</li>
+      <li>Ohne Testdateien meldet <code>node --test</code> auch grün. Grün zählt nur, wenn in der Ausgabe mehr als 0 Tests stehen.</li>
+      <li>Die Zahlen hinter <code>@</code> in <code>tests.yml</code> sind Versionen. Welche gerade aktuell ist, steht in der Doku der jeweiligen Action.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 06 Haken ================= -->
+<section id="haken">
+  <h2><span class="num">06.</span>Bevor du etwas veröffentlichst</h2>
+  <p class="intro">Fünf Haken, dann erst pushen oder zeigen.</p>
+  <p class="count plain" id="haken-count" aria-live="polite">5 Haken</p>
+  <ul class="hooks">
+    <li><label><input type="checkbox" data-haken="5.1"><span><b><span class="punkt">5.1</span>Alle Tests sind grün.</b><span class="more">Lass sie selbst laufen, statt der Meldung der KI zu glauben. Und prüf, dass die KI nicht den Test geändert hat, damit er grün wird.</span><span class="more note jsonly">Deine Haken liegen nur in diesem Browser.</span></span></label></li>
+    <li><label><input type="checkbox" data-haken="5.2"><span><b><span class="punkt">5.2</span>Keine Schlüssel im Code. .env steht in .gitignore.</b><span class="more">Siehe 2.1 bis 2.5 in der Checkliste.</span></span></label></li>
+    <li><label><input type="checkbox" data-haken="5.3"><span><b><span class="punkt">5.3</span>Die vier Fragen sind geprüft.</b><span class="more">Das sind alle Punkte mit dem Etikett IMMER und alle, die zu deinem Steckbrief passen. Den Steckbrief füllst du vorn in der Checkliste aus: Dort kreuzt du an, was deine App hat.</span></span></label></li>
+    <li><label><input type="checkbox" data-haken="5.4"><span><b><span class="punkt">5.4</span>Ich kann jede Änderung erklären.</b><span class="more">Lies den Diff. Das ist der Vorher-nachher-Vergleich, den <code>git diff</code> zeigt. Hat die KI mehr geändert als gefragt? Dann nachfragen oder zurückdrehen.</span></span></label></li>
+    <li><label><input type="checkbox" data-haken="5.5"><span><b><span class="punkt">5.5</span>Ein Checkpoint ist gesetzt.</b><span class="more">Siehe 0.1.</span></span></label></li>
+  </ul>
+  <p class="grenze">Alle Haken heißt: die bekannten Anfängerfehler sind raus. Es heißt nicht: die App ist sicher.</p>
+  <p><button type="button" class="wipe" id="wipe" hidden>Alles löschen</button></p>
+  <p class="status" role="status" data-status="wipe"></p>
+  <p class="note jsonly">„Alles löschen“ entfernt alle Antworten und Haken aus diesem Browser.</p>
+</section>
+
+<!-- ================= 07 Weiter ================= -->
+<section id="weiter">
+  <h2><span class="num">07.</span>Wie es weitergeht</h2>
+  <ol class="days">
+    <li><span class="day">In einer Woche</span><strong>19.12.</strong>Frage 2 an deinem Projekt, 10 Minuten: Was liegt offen herum? In der kurzen Runde sind das die Karten 2.1, 2.3 und 2.11. <a href="#pruefen">Zu den Karten</a></li>
+    <li><span class="day">In einem Monat</span><strong>12.1.</strong>Die ganze Liste.</li>
+    <li><span class="day">Ab</span><strong>1. März</strong>CSCG: die Cyber Security Challenge Germany.</li>
+  </ol>
+  <p class="grenze">Stell dir jetzt eine Erinnerung im Handy. Das dauert 20 Sekunden.</p>
+
+  <div class="card">
+    <h3>Drei Orte zum Üben, der leichteste zuerst</h3>
+    <p>Üben ist erlaubt, wo es ausdrücklich dafür gebaut ist.</p>
+    <ol class="places">
+      <li><strong><a href="https://learngitbranching.js.org/" rel="noopener noreferrer">Learn Git Branching</a></strong>Ein Git-Spiel im Browser, mit Levels.</li>
+      <li><strong><a href="https://owasp.org/www-project-juice-shop/" rel="noopener noreferrer">OWASP Juice Shop</a></strong>Ein Online-Shop zum Üben, absichtlich voller Lücken. Du startest ihn auf deinem eigenen Rechner. Dafür brauchst du Docker. Stell ihn nie offen ins Internet.</li>
+      <li><strong><a href="https://cscg.de/" rel="noopener noreferrer">Cyber Security Challenge Germany</a></strong>Ein Wettbewerb. Er findet jedes Jahr vom 1. März bis zum 1. Mai online statt.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 08 Weißt du's noch? ================= -->
+<section id="quiz" class="quiz">
+  <h2><span class="num">08.</span>Weißt du’s noch?</h2>
+  <p class="intro">Fünf Fragen. Erst selbst antworten, dann aufklappen.</p>
+  <details>
+    <summary>Welche der vier Fragen kommt immer zuerst, und warum?</summary>
+    <p>Frage 1: Was ist hier wertvoll? Sie entscheidet, wie gründlich der Rest sein muss.</p>
+  </details>
+  <details>
+    <summary>Du hast einen Schlüssel aus dem Code gelöscht. Warum reicht das nicht?</summary>
+    <p>Git vergisst nichts: Der Schlüssel steht in alten Commits weiter drin. Erst beim Anbieter sperren und neu erzeugen, danach aufräumen.</p>
+  </details>
+  <details>
+    <summary>Du nennst dich &lt;b&gt;Mia&lt;/b&gt;, und der Name erscheint fett. Was heißt das?</summary>
+    <p>Deine Eingabe wird als HTML ausgeführt. Das ist ein Fund. Richtig ist: Man sieht die spitzen Klammern.</p>
+  </details>
+  <details>
+    <summary>Die KI meldet: „Fertig, alle Tests sind grün.“ Was machst du?</summary>
+    <p>Du startest die Tests selbst. Und du prüfst im Diff, dass die KI keinen Test geändert hat, damit er grün wird.</p>
+  </details>
+  <details>
+    <summary>Alle fünf Haken sind gesetzt. Ist deine App jetzt sicher?</summary>
+    <p>Alle Haken heißt: die bekannten Anfängerfehler sind raus. Es heißt nicht: die App ist sicher.</p>
+  </details>
+</section>
+
+<!-- ================= 09 Die Hefte ================= -->
+<section id="hefte">
+  <h2><span class="num">09.</span>Die Hefte</h2>
+  <div class="books">
+    <a class="book" href="vibecoding-checkliste.pdf"><small>Break It</small><strong>Vibecoding-Checkliste</strong><span>PDF zum Drucken und Nachschlagen, am Laptop. 142 Seiten A5.</span></a>
+    <a class="book" href="vibecoding-baukasten.pdf"><small>Build It</small><strong>Vibecoding-Baukasten</strong><span>PDF zum Drucken und Nachschlagen, am Laptop. 102 Seiten A5.</span></a>
+  </div>
+  <p>Die Hefte haben Kästchen zum Abhaken auf Papier.</p>
+</section>
+
+<footer>
+  <p><strong>Keine Tracker, keine Cookies, kein Konto.</strong> GitHub als Hoster sieht deine IP-Adresse.</p>
+  <p>Diese Seite liegt bei GitHub Pages. Dort kann sie keine eigenen Sicherheits-Header setzen. Ein Header-Scanner (Checkliste 5.7) bewertet sie deshalb schlechter. Ihre Regeln stehen stattdessen in der Seite selbst.</p>
+  <p>Fehler gefunden? Melde ihn im <a href="https://github.com/Maybe4a6f7365/vibe-check" rel="noopener noreferrer">Repo auf GitHub</a>.</p>
+  <p>Aus dem Vibe Coding Lab im CULTRA Brühl (12.12.2026).</p>
+  <p class="print-only">Diese Seite und beide Hefte: https://vibe-coding-lab.de/check/</p>
+  <p>Autor: José Matas · <a href="https://github.com/Maybe4a6f7365" rel="noopener noreferrer">github.com/Maybe4a6f7365</a></p>
+  <!-- Impressum: Entscheidung des Autors -->
+  <p class="edition">Ausgabe 12/2026 · Stand 12.12.2026</p>
+</footer>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var P = 'vibecheck:v1:';
+  var OK = Object.create(null);
+  var d = document, mem = {}, store = null, way = '', opened = [];
+  OK.n = OK.f = OK.r = OK.x = 1;
+
+  d.documentElement.className = 'js';
+  try {
+    store = window.localStorage;
+    store.setItem(P + 'probe', '1');
+    store.removeItem(P + 'probe');
+  } catch (e) { store = null; }
+
+  function all(sel, root) {
+    return Array.prototype.slice.call((root || d).querySelectorAll(sel));
+  }
+  function get(key) {
+    if (Object.prototype.hasOwnProperty.call(mem, key)) { return mem[key]; }
+    try { return (store && store.getItem(P + key)) || ''; } catch (e) { return ''; }
+  }
+  function set(key, value) {
+    mem[key] = value;
+    try {
+      if (store && value) { store.setItem(P + key, value); }
+      if (store && !value) { store.removeItem(P + key); }
+    } catch (e) { /* Speicher voll oder gesperrt: Die Antwort gilt bis zum Schließen der Seite. */ }
+  }
+  /* Jede Runde hat eigene Antworten: 1.1 und 2.1 fragen in den vier Fragen mehr als in der kurzen Runde. */
+  function key(fs) {
+    return fs.closest('#spiel, #server').id + ':' + fs.getAttribute('data-punkt');
+  }
+  function answer(fs) {
+    var v = get(key(fs));
+    return OK[v] ? v : '';
+  }
+  function say(id, text) {
+    var out = d.querySelector('[data-status="' + id + '"]');
+    if (out) { out.textContent = text; }
+  }
+
+  /* Alles aus dem Speicher neu zeichnen: Antworten, Haken, Zählzeilen. */
+  function paint() {
+    all('fieldset[data-punkt]').forEach(function (fs) {
+      var v = answer(fs), card = fs.closest('.pk, .frage');
+      all('input', fs).forEach(function (inp) { inp.checked = inp.value === v; });
+      if (card) { card.setAttribute('data-state', v); }
+    });
+    all('[data-count]').forEach(function (out) {
+      var sets = all('fieldset[data-punkt]', d.getElementById(out.getAttribute('data-count')));
+      var done = 0, funde = 0, repariert = 0;
+      sets.forEach(function (fs) {
+        var v = answer(fs);
+        if (v) { done += 1; }
+        if (v === 'f') { funde += 1; }
+        if (v === 'r') { repariert += 1; }
+      });
+      out.textContent = done + ' von ' + sets.length + ' · ' + funde + (funde === 1 ? ' Fund' : ' Funde') +
+        ' · ' + repariert + ' repariert';
+    });
+    var hooks = all('input[data-haken]'), set5 = 0;
+    hooks.forEach(function (inp) {
+      inp.checked = get('haken-' + inp.getAttribute('data-haken')) === '1';
+      if (inp.checked) { set5 += 1; }
+    });
+    d.getElementById('haken-count').textContent = set5 + ' von ' + hooks.length + ' Haken';
+  }
+
+  d.addEventListener('change', function (ev) {
+    var t = ev.target, fs = t.closest('fieldset[data-punkt]');
+    if (fs && t.type === 'radio' && OK[t.value]) {
+      set(key(fs), t.value);
+      paint();
+    } else if (t.hasAttribute('data-haken')) {
+      set('haken-' + t.getAttribute('data-haken'), t.checked ? '1' : '');
+      paint();
+    }
+  });
+
+  /* Zwei Wege: Die Wahl steht im URL-Fragment (#spiel oder #server). */
+  function route() {
+    var h = location.hash.slice(1);
+    if (h === 'spiel' || h === 'server') { way = h; }
+    ['spiel', 'server'].forEach(function (id) {
+      var link = d.querySelector('a.way[href="#' + id + '"]');
+      d.getElementById(id).hidden = way !== id;
+      if (way === id) { link.setAttribute('aria-current', 'true'); } else { link.removeAttribute('aria-current'); }
+    });
+    d.getElementById('wahl-hinweis').hidden = way !== '';
+    if (h && h === way) { d.getElementById(way).scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', route);
+
+  /* Kopieren: Zwischenablage, sonst Text markieren und Hinweis zeigen. */
+  function fallback(id, pre) {
+    var range = d.createRange(), sel = window.getSelection();
+    range.selectNodeContents(pre);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    say(id, 'Kopieren hat nicht geklappt. Der Text ist jetzt markiert: lange drücken und „Kopieren“ wählen, am Laptop Strg+C.');
+  }
+  all('button[data-copy]').forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy'), pre = d.getElementById(id);
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { fallback(id, pre); return; }
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        btn.textContent = 'Kopiert';
+        say(id, 'Kopiert. Lies den Text, bevor du ihn benutzt.');
+        window.setTimeout(function () { btn.textContent = 'Kopieren'; say(id, ''); }, 3000);
+      }, function () { fallback(id, pre); });
+    });
+  });
+
+  d.getElementById('wipe').hidden = false;
+  d.getElementById('wipe').addEventListener('click', function () {
+    var keys = [], i;
+    if (!window.confirm('Alle Antworten und Haken in diesem Browser löschen?')) { return; }
+    try {
+      for (i = 0; store && i < store.length; i += 1) {
+        if (store.key(i).indexOf(P) === 0) { keys.push(store.key(i)); }
+      }
+      keys.forEach(function (k) { store.removeItem(k); });
+    } catch (e) { /* nichts zu löschen */ }
+    mem = {};
+    paint();
+    say('wipe', 'Alles gelöscht.');
+  });
+
+  /* Druck: alle Tipps aufklappen, danach wieder schließen. */
+  window.addEventListener('beforeprint', function () {
+    opened = all('details:not([open])');
+    opened.forEach(function (el) { el.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    opened.forEach(function (el) { el.open = false; });
+    opened = [];
+  });
+
+  if (!store) { d.getElementById('nostore').hidden = false; }
+  paint();
+  route();
+}());
+</script>
+</body>
+</html>
